@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tinh Khiết Sau Cơn Mưa — Cầu Vồng & Ánh Sáng</title>
+  <meta name="description" content="Một mảnh văn nhỏ về sự tinh khiết sau cơn mưa, cầu vồng và ánh sáng." />
+  <style>
+    :root{
+      --bg:#f6fbff;
+      --card:#ffffff;
+      --muted:#556;
+      --accent: linear-gradient(90deg,#ff8a00 0%,#ff3cac 25%,#7b44ff 50%,#00d4ff 75%,#00ff6a 100%);
+      --glass: rgba(255,255,255,0.6);
+      --shadow: 0 8px 30px rgba(20,40,80,0.08);
+      --maxw:900px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 400px at 10% 10%, rgba(255,240,210,0.08), transparent 12%),
+        linear-gradient(180deg, #f0fbff 0%, #f6f9ff 40%, #ffffff 100%);
+      color:#123;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 24px;
+      box-sizing:border-box;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--maxw);
+      background:var(--card);
+      border-radius:16px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+
+    /* Hero top - decorative sky and rainbow */
+    .hero{
+      padding:48px 32px 24px;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(255,255,255,0.6), transparent 6%),
+        linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2));
+      position:relative;
+      box-sizing:border-box;
+    }
+
+    .title{
+      margin:0 0 12px 0;
+      font-size:28px;
+      letter-spacing:0.2px;
+      color:#0b3450;
+    }
+    .subtitle{
+      margin:0;
+      color:var(--muted);
+      font-size:15px;
+    }
+
+    /* rainbow arc */
+    .rainbow{
+      position:absolute;
+      right:18px;
+      top:8px;
+      width:240px;
+      height:120px;
+      pointer-events:none;
+    }
+    .arc{
+      position:absolute;
+      left:0; bottom:0;
+      width:100%;
+      height:200%;
+      border-radius:50%;
+      background:
+        radial-gradient(closest-side, transparent 65%, rgba(255,255,255,0.0) 66%),
+        conic-gradient(from 180deg,
+          rgba(255,99,71,0.95) 0deg 18deg,
+          rgba(255,165,0,0.95) 18deg 36deg,
+          rgba(255,223,0,0.95) 36deg 54deg,
+          rgba(0,180,154,0.95) 54deg 72deg,
+          rgba(30,144,255,0.95) 72deg 90deg,
+          rgba(123,44,255,0.95) 90deg 108deg
+        );
+      mask: radial-gradient(closest-side, black 60%, transparent 62%);
+      opacity:0.95;
+      transform:translateY(18%);
+      filter:blur(0.6px) contrast(1.02);
+    }
+
+    /* shimmering light over hero */
+    .light{
+      position:absolute;
+      left:-10%;
+      top:-10%;
+      width:120%;
+      height:40%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.0), rgba(255,255,255,0.55), rgba(255,255,255,0.0));
+      transform:skewY(-8deg);
+      mix-blend-mode:screen;
+      animation: shimmer 3.8s linear infinite;
+      opacity:0.8;
+      pointer-events:none;
+    }
+    @keyframes shimmer{
+      0%{ transform: translateX(-120%) skewY(-8deg); }
+      100%{ transform: translateX(120%) skewY(-8deg); }
+    }
+
+    .content{
+      padding:28px 32px 40px;
+      line-height:1.7;
+      font-size:17px;
+      color:#214;
+    }
+
+    p.lead{
+      margin:0 0 18px 0;
+      font-size:18px;
+      color:#133;
+    }
+
+    .poem{
+      background: linear-gradient(180deg, rgba(250,255,255,0.6), rgba(255,255,255,0.9));
+      border-radius:10px;
+      padding:18px;
+      box-shadow: 0 4px 20px rgba(10,30,50,0.04) inset;
+      margin:12px 0 18px;
+      color:#0b2b3b;
+      font-style:italic;
+    }
+
+    .metas{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      font-size:14px;
+      color:var(--muted);
+    }
+
+    .btn{
+      display:inline-block;
+      padding:10px 16px;
+      border-radius:10px;
+      background:var(--accent);
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      box-shadow: 0 6px 18px rgba(120,60,180,0.12);
+      margin-top:8px;
+    }
+
+    /* responsive */
+    @media (max-width:640px){
+      .hero{ padding:28px 18px 12px; }
+      .content{ padding:18px; font-size:16px; }
+      .title{ font-size:22px; }
+      .rainbow{ width:160px; height:80px; right:10px; top:4px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main" aria-labelledby="page-title">
+      <header class="hero">
+        <h1 id="page-title" class="title">Tinh khiết sau cơn mưa — Cầu vồng và ánh sáng</h1>
+        <p class="subtitle">Khi trời vừa tan mây, từng giọt còn đọng trên lá — và cầu vồng hé nở như một nụ cười trong ánh sáng.</p>
+
+        <div class="rainbow" aria-hidden="true">
+          <div class="arc"></div>
+        </div>
+
+        <div class="light" aria-hidden="true"></div>
+      </header>
+
+      <section class="content">
+        <p class="lead">Sau cơn mưa, không chỉ là đất trời trở nên mát mẻ — mà là một lúc mọi thứ như được rửa sạch đi những ồn ào của ngày. Tinh khiết ở đây không phải là lạnh lùng, mà là một sự nhẹ nhàng, thanh khiết như thể mọi lỗi lầm vừa được xóa mờ.</p>
+
+        <div class="poem" aria-label="Đoạn thơ">
+          <p>Giọt mưa cuối cùng dừng trên phiến lá,</p>
+          <p>Không gian trong vắt — tiếng thở dài của đất,</p>
+          <p>Cầu vồng vươn mình — vòng màu mảnh mai,</p>
+          <p>Ánh sáng tìm lối, sưởi ấm những góc khuất.</p>
+        </div>
+
+        <p>Ánh sáng sau mưa không chói lóa, mà là tản mạn — len qua từng kẽ lá, bắt lên những giọt nước như những viên pha lê nhỏ. Khi nhìn lên cầu vồng, ta không chỉ thấy màu; ta thấy hy vọng, sự bắt đầu và lời nhắc: sau bão tố luôn có điều đẹp đẽ chờ đón.</p>
+
+        <p class="metas">
+          <span>✦ Chủ đề: Tinh khiết & Hy vọng</span>
+          <span>•</span>
+          <span>✦ Tác giả: Bạn (cảm hứng)</span>
+        </p>
+
+        <a class="btn" href="#" onclick="alert('Cảm ơn bạn! Nếu muốn, mình có thể thêm hình cầu vồng hoặc hiệu ứng mưa.'); return false;">Thêm hình / Hiệu ứng</a>
+      </section>
+    </article>
+  </div>
+</body>
+</html>
